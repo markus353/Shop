@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — інтернет-магазин</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Shop<span>.</span></a>
+      <nav id="site-nav" class="site-nav" aria-label="Головна навігація"></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div>
+        <p class="eyebrow">Техніка для щодня</p>
+        <h1>Обирайте краще. Купуйте простіше.</h1>
+        <p class="lead">Смартфони, ноутбуки та аксесуари за чесними цінами. Каталог оновлюється адміністратором, а ваші замовлення завжди під рукою.</p>
+        <a class="btn btn-primary" href="#catalog">Переглянути каталог</a>
+      </div>
+      <div class="hero-card">
+        <strong>6</strong>
+        <span>товарів у наявності</span>
+        <p style="margin-top: 28px; opacity: 0.9;">Швидке оформлення, історія замовлень і особистий кабінет.</p>
+      </div>
+    </section>
+
+    <section id="catalog" class="container section">
+      <div class="section-head">
+        <h2>Каталог товарів</h2>
+        <span id="product-count" class="muted"></span>
+      </div>
+      <div id="message" class="message" role="status"></div>
+      <div id="category-filters" class="filters" aria-label="Фільтр за категоріями"></div>
+      <div id="products" class="grid"></div>
+    </section>
+  </main>
+
+  <button id="cart-toggle" class="cart-toggle" type="button" aria-label="Відкрити кошик">
+    <span aria-hidden="true">🛒</span> Кошик <span id="cart-count" class="cart-count">0</span>
+  </button>
+
+  <div id="cart-overlay" class="cart-overlay"></div>
+  <aside id="cart" class="cart" aria-hidden="true" aria-label="Кошик">
+    <div class="cart-head">
+      <h2>Ваш кошик</h2>
+      <button id="cart-close" class="icon-btn" type="button" aria-label="Закрити кошик">✕</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-foot">
+      <div class="cart-total"><span>Разом</span><strong id="cart-total">0 ₴</strong></div>
+      <button id="checkout-btn" class="btn btn-primary btn-block" type="button">Оформити замовлення</button>
+      <p class="muted" style="margin: 10px 0 0; text-align: center;">Для оформлення потрібно увійти в акаунт.</p>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container">Shop · чистий HTML, CSS та JavaScript з Supabase</div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

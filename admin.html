@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Адмінка — Shop</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Shop<span>.</span></a>
+      <nav id="site-nav" class="site-nav" aria-label="Головна навігація"></nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-block: 44px 80px;">
+    <p class="eyebrow">Тільки для адміністраторів</p>
+    <h1>Керування магазином</h1>
+    <div id="message" class="message" role="status"></div>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Користувачі</h2>
+          <p class="muted">Зміна ролі виконується захищеним RPC-викликом <code>set_user_role</code>.</p>
+        </div>
+        <button id="reload-users" class="btn btn-ghost btn-small" type="button">Оновити</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Ім'я</th><th>Email / ID</th><th>Роль</th><th>Реєстрація</th></tr>
+          </thead>
+          <tbody id="users-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Товари</h2>
+          <p class="muted">Додавайте, редагуйте та видаляйте товари каталогу.</p>
+        </div>
+        <button id="reset-product-form" class="btn btn-ghost btn-small" type="button">Новий товар</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Товар</th><th>Категорія</th><th>Ціна</th><th>Залишок</th><th>Дії</th></tr>
+          </thead>
+          <tbody id="products-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2 id="product-form-title">Додати товар</h2></div>
+      <form id="product-form" class="form-grid">
+        <input id="product-id" type="hidden">
+        <div class="field full">
+          <label for="product-title">Назва</label>
+          <input id="product-title" type="text" required placeholder="Наприклад, Смартфон Aurora X5">
+        </div>
+        <div class="field">
+          <label for="product-category">Категорія</label>
+          <select id="product-category" required></select>
+        </div>
+        <div class="field">
+          <label for="product-image">URL зображення</label>
+          <input id="product-image" type="url" placeholder="https://...">
+        </div>
+        <div class="field">
+          <label for="product-price">Ціна, ₴</label>
+          <input id="product-price" type="number" min="0" step="0.01" required value="0">
+        </div>
+        <div class="field">
+          <label for="product-stock">Залишок, шт.</label>
+          <input id="product-stock" type="number" min="0" step="1" required value="0">
+        </div>
+        <div class="field full">
+          <label for="product-description">Опис</label>
+          <textarea id="product-description" placeholder="Короткий опис товару"></textarea>
+        </div>
+        <div class="full actions">
+          <button class="btn btn-primary" type="submit">Зберегти товар</button>
+          <button id="cancel-product-edit" class="btn btn-ghost" type="button" hidden>Скасувати</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Категорії</h2></div>
+      <form id="category-form" class="form-grid">
+        <div class="field">
+          <label for="category-name">Назва</label>
+          <input id="category-name" type="text" required placeholder="Наприклад, Планшети">
+        </div>
+        <div class="field">
+          <label for="category-slug">Slug (латиницею)</label>
+          <input id="category-slug" type="text" required pattern="[a-z0-9-]+" placeholder="tablets">
+        </div>
+        <div class="full"><button class="btn btn-ghost" type="submit">Додати категорію</button></div>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

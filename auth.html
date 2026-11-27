@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вхід і реєстрація — Shop</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Shop<span>.</span></a>
+      <nav id="site-nav" class="site-nav" aria-label="Головна навігація"></nav>
+    </div>
+  </header>
+
+  <main class="auth-layout">
+    <div class="auth-card">
+      <p class="eyebrow">Особистий кабінет</p>
+      <h1 style="font-size: 1.9rem;">Вітаємо</h1>
+      <p class="muted">Увійдіть або створіть акаунт, щоб оформлювати замовлення.</p>
+
+      <div id="message" class="message" role="status"></div>
+
+      <div class="tabs" role="tablist">
+        <button id="tab-login" type="button" role="tab">Вхід</button>
+        <button id="tab-register" type="button" role="tab">Реєстрація</button>
+      </div>
+
+      <form id="login-form" class="form-stack">
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" autocomplete="email" required placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="login-password">Пароль</label>
+          <input id="login-password" type="password" autocomplete="current-password" required placeholder="Мінімум 6 символів">
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Увійти</button>
+      </form>
+
+      <form id="register-form" class="form-stack" hidden>
+        <div class="field">
+          <label for="register-name">Ім'я</label>
+          <input id="register-name" type="text" autocomplete="name" required placeholder="Як до вас звертатися">
+        </div>
+        <div class="field">
+          <label for="register-email">Email</label>
+          <input id="register-email" type="email" autocomplete="email" required placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="register-password">Пароль</label>
+          <input id="register-password" type="password" autocomplete="new-password" required minlength="6" placeholder="Мінімум 6 символів">
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Створити акаунт</button>
+        <p class="auth-hint">Після реєстрації профіль створюється автоматично з роллю <code>user</code>.</p>
+      </form>
+    </div>
+  </main>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

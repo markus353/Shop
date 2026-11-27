@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кабінет — Shop</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Shop<span>.</span></a>
+      <nav id="site-nav" class="site-nav" aria-label="Головна навігація"></nav>
+    </div>
+  </header>
+
+  <main class="container profile-layout">
+    <section class="panel">
+      <div class="panel-head"><h2>Мій профіль</h2></div>
+      <div id="message" class="message" role="status"></div>
+      <div id="profile-info" class="info-list"></div>
+      <h3>Змінити ім'я</h3>
+      <form id="name-form" class="form-stack">
+        <div class="field">
+          <label for="profile-name">Ім'я</label>
+          <input id="profile-name" type="text" required maxlength="100">
+        </div>
+        <button class="btn btn-primary" type="submit">Зберегти</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Історія замовлень</h2>
+        <span id="orders-count" class="muted"></span>
+      </div>
+      <div id="orders"></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/profile.js"></script>
+</body>
+</html>
