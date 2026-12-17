@@ -1,9 +1,9 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Кабінет — Shop</title>
+  <title>РљР°Р±С–РЅРµС‚ вЂ” Shop</title>
   <script>
     (function () {
       try {
@@ -21,34 +21,46 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">Shop<span>.</span></a>
-      <nav id="site-nav" class="site-nav" aria-label="Головна навігація"></nav>
+      <nav id="site-nav" class="site-nav" aria-label="Р“РѕР»РѕРІРЅР° РЅР°РІС–РіР°С†С–СЏ"></nav>
     </div>
   </header>
 
   <main class="container profile-layout">
     <section class="panel">
-      <div class="panel-head"><h2>Мій профіль</h2></div>
+      <div class="panel-head"><h2>РњС–Р№ РїСЂРѕС„С–Р»СЊ</h2></div>
       <div id="message" class="message" role="status"></div>
       <div id="profile-info" class="info-list"></div>
-      <h3>Змінити ім'я</h3>
+      <h3>Р—РјС–РЅРёС‚Рё С–Рј'СЏ</h3>
       <form id="name-form" class="form-stack">
         <div class="field">
-          <label for="profile-name">Ім'я</label>
+          <label for="profile-name">Р†Рј'СЏ</label>
           <input id="profile-name" type="text" required maxlength="100">
         </div>
-        <button class="btn btn-primary" type="submit">Зберегти</button>
+        <button class="btn btn-primary" type="submit">Р—Р±РµСЂРµРіС‚Рё</button>
       </form>
     </section>
 
     <section class="panel">
       <div class="panel-head">
-        <h2>Історія замовлень</h2>
+        <h2>Р†СЃС‚РѕСЂС–СЏ Р·Р°РјРѕРІР»РµРЅСЊ</h2>
         <span id="orders-count" class="muted"></span>
       </div>
       <div id="orders"></div>
     </section>
   </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© 2026 Shop. Усі права захищено.</p>
+      <nav class="footer-links" aria-label="Посилання у футері">
+        <a href="index.html#catalog">Каталог</a>
+        <a href="profile.html">Кабінет</a>
+        <a href="mailto:support@shop.ua">Підтримка: support@shop.ua</a>
+      </nav>
+    </div>
+  </footer>
+
 
   <script type="module" src="js/profile.js"></script>
 </body>
 </html>
+
