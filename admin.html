@@ -1,9 +1,9 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>РђРґРјС–РЅРєР° вЂ” Shop</title>
+  <title>Адмінка — Shop</title>
   <script>
     (function () {
       try {
@@ -21,29 +21,29 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">Shop<span>.</span></a>
-      <nav id="site-nav" class="site-nav" aria-label="Р“РѕР»РѕРІРЅР° РЅР°РІС–РіР°С†С–СЏ"></nav>
+      <nav id="site-nav" class="site-nav" aria-label="Головна навігація"></nav>
     </div>
   </header>
 
   <main class="container" style="padding-block: 44px 80px;">
-    <p class="eyebrow">РўС–Р»СЊРєРё РґР»СЏ Р°РґРјС–РЅС–СЃС‚СЂР°С‚РѕСЂС–РІ</p>
-    <h1>РљРµСЂСѓРІР°РЅРЅСЏ РјР°РіР°Р·РёРЅРѕРј</h1>
+    <p class="eyebrow">Тільки для адміністраторів</p>
+    <h1>Керування магазином</h1>
     <div id="message" class="message" role="status"></div>
 
     <section class="panel">
       <div class="panel-head">
         <div>
-          <h2>РљРѕСЂРёСЃС‚СѓРІР°С‡С–</h2>
-          <p class="muted">Р—РјС–РЅР° СЂРѕР»С– РІРёРєРѕРЅСѓС”С‚СЊСЃСЏ Р·Р°С…РёС‰РµРЅРёРј RPC-РІРёРєР»РёРєРѕРј <code>set_user_role</code>.</p>
+          <h2>Користувачі</h2>
+          <p class="muted">Зміна ролі виконується захищеним RPC-викликом <code>set_user_role</code>.</p>
         </div>
-        <button id="reload-users" class="btn btn-ghost btn-small" type="button">РћРЅРѕРІРёС‚Рё</button>
+        <button id="reload-users" class="btn btn-ghost btn-small" type="button">Оновити</button>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Р†Рј'СЏ</th><th>Email / ID</th><th>Р РѕР»СЊ</th><th>Р РµС”СЃС‚СЂР°С†С–СЏ</th></tr>
+            <tr><th>Ім'я</th><th>Email / ID</th><th>Роль</th><th>Реєстрація</th></tr>
           </thead>
-          <tbody id="users-body"><tr><td colspan="4" class="muted">Р—Р°РІР°РЅС‚Р°Р¶РµРЅРЅСЏ РєРѕСЂРёСЃС‚СѓРІР°С‡С–РІ...</td></tr></tbody>
+          <tbody id="users-body"><tr><td colspan="4" class="muted">Завантаження користувачів...</td></tr></tbody>
         </table>
       </div>
     </section>
@@ -51,110 +51,98 @@
     <section class="panel">
       <div class="panel-head">
         <div>
-          <h2>РўРѕРІР°СЂРё</h2>
-          <p class="muted">Р”РѕРґР°РІР°Р№С‚Рµ, СЂРµРґР°РіСѓР№С‚Рµ С‚Р° РІРёРґР°Р»СЏР№С‚Рµ С‚РѕРІР°СЂРё РєР°С‚Р°Р»РѕРіСѓ.</p>
+          <h2>Товари</h2>
+          <p class="muted">Додавайте, редагуйте та видаляйте товари каталогу.</p>
         </div>
-        <button id="reset-product-form" class="btn btn-ghost btn-small" type="button">РќРѕРІРёР№ С‚РѕРІР°СЂ</button>
+        <button id="reset-product-form" class="btn btn-ghost btn-small" type="button">Новий товар</button>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>РўРѕРІР°СЂ</th><th>РљР°С‚РµРіРѕСЂС–СЏ</th><th>Р¦С–РЅР°</th><th>Р—Р°Р»РёС€РѕРє</th><th>Р”С–С—</th></tr>
+            <tr><th>Товар</th><th>Категорія</th><th>Ціна</th><th>Залишок</th><th>Дії</th></tr>
           </thead>
-          <tbody id="products-body"><tr><td colspan="5" class="muted">Р—Р°РІР°РЅС‚Р°Р¶РµРЅРЅСЏ С‚РѕРІР°СЂС–РІ...</td></tr></tbody>
+          <tbody id="products-body"><tr><td colspan="5" class="muted">Завантаження товарів...</td></tr></tbody>
         </table>
       </div>
     </section>
 
     <section class="panel">
-      <div class="panel-head"><h2 id="product-form-title">Р”РѕРґР°С‚Рё С‚РѕРІР°СЂ</h2></div>
+      <div class="panel-head"><h2 id="product-form-title">Додати товар</h2></div>
       <form id="product-form" class="form-grid">
         <input id="product-id" type="hidden">
         <div class="field full">
-          <label for="product-title">РќР°Р·РІР°</label>
-          <input id="product-title" type="text" required placeholder="РќР°РїСЂРёРєР»Р°Рґ, РЎРјР°СЂС‚С„РѕРЅ Aurora X5">
+          <label for="product-title">Назва</label>
+          <input id="product-title" type="text" required placeholder="Наприклад, Смартфон Aurora X5">
         </div>
         <div class="field">
-          <label for="product-category">РљР°С‚РµРіРѕСЂС–СЏ</label>
+          <label for="product-category">Категорія</label>
           <select id="product-category" required></select>
         </div>
         <div class="field">
-          <label for="product-image">URL Р·РѕР±СЂР°Р¶РµРЅРЅСЏ</label>
+          <label for="product-image">URL зображення</label>
           <input id="product-image" type="url" placeholder="https://...">
         </div>
         <div class="field">
-          <label for="product-price">Р¦С–РЅР°</label>
+          <label for="product-price">Ціна</label>
           <input id="product-price" type="number" min="0" step="0.01" required value="0">
         </div>
         <div class="field">
-          <label for="product-currency">Р’Р°Р»СЋС‚Р° С†С–РЅРё</label>
+          <label for="product-currency">Валюта ціни</label>
           <select id="product-currency">
-            <option value="UAH">в‚ґ UAH</option>
+            <option value="UAH">₴ UAH</option>
             <option value="USD">$ USD</option>
-            <option value="EUR">в‚¬ EUR</option>
+            <option value="EUR">€ EUR</option>
           </select>
         </div>
         <div class="field">
-          <label for="product-stock">Р—Р°Р»РёС€РѕРє, С€С‚.</label>
+          <label for="product-stock">Залишок, шт.</label>
           <input id="product-stock" type="number" min="0" step="1" required value="0">
         </div>
         <div class="field full">
-          <label for="product-description">РћРїРёСЃ</label>
-          <textarea id="product-description" placeholder="РљРѕСЂРѕС‚РєРёР№ РѕРїРёСЃ С‚РѕРІР°СЂСѓ"></textarea>
+          <label for="product-description">Опис</label>
+          <textarea id="product-description" placeholder="Короткий опис товару"></textarea>
         </div>
         <div class="full actions">
-          <button class="btn btn-primary" type="submit">Р—Р±РµСЂРµРіС‚Рё С‚РѕРІР°СЂ</button>
-          <button id="cancel-product-edit" class="btn btn-ghost" type="button" hidden>РЎРєР°СЃСѓРІР°С‚Рё</button>
+          <button class="btn btn-primary" type="submit">Зберегти товар</button>
+          <button id="cancel-product-edit" class="btn btn-ghost" type="button" hidden>Скасувати</button>
         </div>
       </form>
     </section>
 
     <section class="panel">
-      <div class="panel-head"><h2>РљР°С‚РµРіРѕСЂС–С—</h2></div>
+      <div class="panel-head"><h2>Категорії</h2></div>
       <form id="category-form" class="form-grid">
         <div class="field">
-          <label for="category-name">РќР°Р·РІР°</label>
-          <input id="category-name" type="text" required placeholder="РќР°РїСЂРёРєР»Р°Рґ, РџР»Р°РЅС€РµС‚Рё">
+          <label for="category-name">Назва</label>
+          <input id="category-name" type="text" required placeholder="Наприклад, Планшети">
         </div>
         <div class="field">
-          <label for="category-slug">Slug (Р»Р°С‚РёРЅРёС†РµСЋ)</label>
+          <label for="category-slug">Slug (латиницею)</label>
           <input id="category-slug" type="text" required pattern="[a-z0-9-]+" placeholder="tablets">
         </div>
-        <div class="full"><button class="btn btn-ghost" type="submit">Р”РѕРґР°С‚Рё РєР°С‚РµРіРѕСЂС–СЋ</button></div>
+        <div class="full"><button class="btn btn-ghost" type="submit">Додати категорію</button></div>
       </form>
     </section>
 
     <section class="panel">
       <div class="panel-head">
         <div>
-          <h2>Р—Р°РјРѕРІР»РµРЅРЅСЏ РєРѕСЂРёСЃС‚СѓРІР°С‡С–РІ</h2>
-          <p class="muted">РџРµСЂРµРіР»СЏРґ, Р·РјС–РЅР° СЃС‚Р°С‚СѓСЃСѓ С‚Р° РІРёРґР°Р»РµРЅРЅСЏ Р·Р°РјРѕРІР»РµРЅСЊ. Р—РјС–РЅРё Р·Р°СЃС‚РѕСЃРѕРІСѓСЋС‚СЊСЃСЏ РѕРґСЂР°Р·Сѓ.</p>
+          <h2>Замовлення користувачів</h2>
+          <p class="muted">Перегляд, зміна статусу та видалення замовлень. Зміни застосовуються одразу.</p>
         </div>
-        <button id="reload-orders" class="btn btn-ghost btn-small" type="button">РћРЅРѕРІРёС‚Рё</button>
+        <button id="reload-orders" class="btn btn-ghost btn-small" type="button">Оновити</button>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Р—Р°РјРѕРІР»РµРЅРЅСЏ</th><th>РљРѕСЂРёСЃС‚СѓРІР°С‡</th><th>РЎСѓРјР°</th><th>РЎС‚Р°С‚СѓСЃ</th><th>Р”Р°С‚Р°</th><th>Р”С–С—</th></tr>
+            <tr><th>Замовлення</th><th>Користувач</th><th>Сума</th><th>Статус</th><th>Дата</th><th>Дії</th></tr>
           </thead>
-          <tbody id="orders-body"><tr><td colspan="6" class="muted">Р—Р°РІР°РЅС‚Р°Р¶РµРЅРЅСЏ Р·Р°РјРѕРІР»РµРЅСЊ...</td></tr></tbody>
+          <tbody id="orders-body"><tr><td colspan="6" class="muted">Завантаження замовлень...</td></tr></tbody>
         </table>
       </div>
     </section>
   </main>
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p class="footer-copy">© 2026 Shop. Усі права захищено.</p>
-      <nav class="footer-links" aria-label="Посилання у футері">
-        <a href="index.html#catalog">Каталог</a>
-        <a href="profile.html">Кабінет</a>
-        <a href="mailto:support@shop.ua">Підтримка: support@shop.ua</a>
-      </nav>
-    </div>
-  </footer>
-
 
   <script type="module" src="js/admin.js"></script>
 </body>
 </html>
-

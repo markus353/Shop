@@ -1,9 +1,9 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Р’С…С–Рґ С– СЂРµС”СЃС‚СЂР°С†С–СЏ вЂ” Shop</title>
+  <title>Вхід і реєстрація — Shop</title>
   <script>
     (function () {
       try {
@@ -21,21 +21,21 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">Shop<span>.</span></a>
-      <nav id="site-nav" class="site-nav" aria-label="Р“РѕР»РѕРІРЅР° РЅР°РІС–РіР°С†С–СЏ"></nav>
+      <nav id="site-nav" class="site-nav" aria-label="Головна навігація"></nav>
     </div>
   </header>
 
   <main class="auth-layout">
     <div class="auth-card">
-      <p class="eyebrow">РћСЃРѕР±РёСЃС‚РёР№ РєР°Р±С–РЅРµС‚</p>
-      <h1 style="font-size: 1.9rem;">Р’С–С‚Р°С”РјРѕ</h1>
-      <p class="muted">РЈРІС–Р№РґС–С‚СЊ Р°Р±Рѕ СЃС‚РІРѕСЂС–С‚СЊ Р°РєР°СѓРЅС‚, С‰РѕР± РѕС„РѕСЂРјР»СЋРІР°С‚Рё Р·Р°РјРѕРІР»РµРЅРЅСЏ.</p>
+      <p class="eyebrow">Особистий кабінет</p>
+      <h1 style="font-size: 1.9rem;">Вітаємо</h1>
+      <p class="muted">Увійдіть або створіть акаунт, щоб оформлювати замовлення.</p>
 
       <div id="message" class="message" role="status"></div>
 
       <div class="tabs" role="tablist">
-        <button id="tab-login" type="button" role="tab">Р’С…С–Рґ</button>
-        <button id="tab-register" type="button" role="tab">Р РµС”СЃС‚СЂР°С†С–СЏ</button>
+        <button id="tab-login" type="button" role="tab">Вхід</button>
+        <button id="tab-register" type="button" role="tab">Реєстрація</button>
       </div>
 
       <form id="login-form" class="form-stack">
@@ -44,43 +44,31 @@
           <input id="login-email" type="email" autocomplete="email" required placeholder="you@example.com">
         </div>
         <div class="field">
-          <label for="login-password">РџР°СЂРѕР»СЊ</label>
-          <input id="login-password" type="password" autocomplete="current-password" required placeholder="РњС–РЅС–РјСѓРј 6 СЃРёРјРІРѕР»С–РІ">
+          <label for="login-password">Пароль</label>
+          <input id="login-password" type="password" autocomplete="current-password" required placeholder="Мінімум 6 символів">
         </div>
-        <button class="btn btn-primary btn-block" type="submit">РЈРІС–Р№С‚Рё</button>
+        <button class="btn btn-primary btn-block" type="submit">Увійти</button>
       </form>
 
       <form id="register-form" class="form-stack" hidden>
         <div class="field">
-          <label for="register-name">Р†Рј'СЏ</label>
-          <input id="register-name" type="text" autocomplete="name" required placeholder="РЇРє РґРѕ РІР°СЃ Р·РІРµСЂС‚Р°С‚РёСЃСЏ">
+          <label for="register-name">Ім'я</label>
+          <input id="register-name" type="text" autocomplete="name" required placeholder="Як до вас звертатися">
         </div>
         <div class="field">
           <label for="register-email">Email</label>
           <input id="register-email" type="email" autocomplete="email" required placeholder="you@example.com">
         </div>
         <div class="field">
-          <label for="register-password">РџР°СЂРѕР»СЊ</label>
-          <input id="register-password" type="password" autocomplete="new-password" required minlength="6" placeholder="РњС–РЅС–РјСѓРј 6 СЃРёРјРІРѕР»С–РІ">
+          <label for="register-password">Пароль</label>
+          <input id="register-password" type="password" autocomplete="new-password" required minlength="6" placeholder="Мінімум 6 символів">
         </div>
-        <button class="btn btn-primary btn-block" type="submit">РЎС‚РІРѕСЂРёС‚Рё Р°РєР°СѓРЅС‚</button>
-        <p class="auth-hint">РџС–СЃР»СЏ СЂРµС”СЃС‚СЂР°С†С–С— РїСЂРѕС„С–Р»СЊ СЃС‚РІРѕСЂСЋС”С‚СЊСЃСЏ Р°РІС‚РѕРјР°С‚РёС‡РЅРѕ Р· СЂРѕР»Р»СЋ <code>user</code>.</p>
+        <button class="btn btn-primary btn-block" type="submit">Створити акаунт</button>
+        <p class="auth-hint">Після реєстрації профіль створюється автоматично з роллю <code>user</code>.</p>
       </form>
     </div>
   </main>
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p class="footer-copy">© 2026 Shop. Усі права захищено.</p>
-      <nav class="footer-links" aria-label="Посилання у футері">
-        <a href="index.html#catalog">Каталог</a>
-        <a href="profile.html">Кабінет</a>
-        <a href="mailto:support@shop.ua">Підтримка: support@shop.ua</a>
-      </nav>
-    </div>
-  </footer>
-
 
   <script type="module" src="js/auth.js"></script>
 </body>
 </html>
-
