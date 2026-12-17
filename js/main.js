@@ -74,7 +74,7 @@ async function loadCatalog({ initial = false, silent = false } = {}) {
 
   const [categoriesResult, productsResult] = await Promise.all([
     supabase.from('categories').select('id, name, slug').order('name'),
-    supabase.from('products').select('id, category_id, title, description, price, stock, image_url').order('created_at'),
+    supabase.from('products').select('id, category_id, title, description, price, currency, stock, image_url').order('created_at'),
   ]);
 
   state.isLoading = false;
@@ -90,6 +90,7 @@ async function loadCatalog({ initial = false, silent = false } = {}) {
 
   state.categories = categoriesResult.data || [];
   state.products = productsResult.data || [];
+  renderHeroStats();
   renderFilters();
   renderProducts();
   renderCart();
@@ -131,6 +132,12 @@ function getVisibleProducts() {
   });
 }
 
+function renderHeroStats() {
+  const availableCount = state.products.filter((product) => Number(product.stock) > 0).length;
+  const heroCount = $('#hero-available-count');
+  if (heroCount) heroCount.textContent = String(availableCount);
+}
+
 function renderProducts() {
   if (state.isLoading && !state.products.length) {
     productsBox.innerHTML = '<div class="empty-state">Завантаження каталогу...</div>';
@@ -161,7 +168,7 @@ function renderProducts() {
       '<h3 class="product-title">' + escapeHtml(product.title) + '</h3>',
       '<p class="product-description">' + escapeHtml(product.description || 'Опис незабаром з\'явиться.') + '</p>',
       '<div class="product-footer">',
-      '<div><div class="price">' + formatPrice(product.price, 'UAH') + '</div>',
+      '<div><div class="price">' + formatPrice(product.price, product.currency) + '</div>',
       '<div class="stock' + (available === 0 ? ' out' : '') + '">' + (available > 0 ? 'В наявності: ' + available : 'Немає в наявності') + '</div></div>',
       '<button type="button" class="btn btn-primary btn-small" data-add="' + escapeHtml(product.id) + '"' + (available === 0 ? ' disabled' : '') + '>В кошик</button>',
       '</div>',
@@ -243,11 +250,20 @@ function renderCart() {
     .map((item) => ({ item, product: state.products.find((product) => product.id === item.id) }))
     .filter((row) => row.product);
 
-  const total = rows.reduce((sum, row) => sum + row.product.price * row.item.quantity, 0);
+  const totalsByCurrency = new Map();
+  rows.forEach(({ item, product }) => {
+    const currency = product.currency || 'UAH';
+    totalsByCurrency.set(currency, (totalsByCurrency.get(currency) || 0) + Number(product.price) * item.quantity);
+  });
+
   const count = rows.reduce((sum, row) => sum + row.item.quantity, 0);
 
   $('#cart-count').textContent = count;
-  $('#cart-total').textContent = formatPrice(total);
+  $('#cart-total').innerHTML = totalsByCurrency.size
+    ? [...totalsByCurrency.entries()]
+      .map(([currency, total]) => '<span class="cart-total-line">' + escapeHtml(formatPrice(total, currency)) + '</span>')
+      .join('')
+    : formatPrice(0, 'UAH');
   $('#checkout-btn').disabled = rows.length === 0;
 
   const cartItems = $('#cart-items');
@@ -258,18 +274,19 @@ function renderCart() {
 
   cartItems.innerHTML = rows.map(({ item, product }) => {
     const image = product.image_url || 'https://placehold.co/800x600/eef0f7/5b4bdb?text=Shop';
+    const currency = product.currency || 'UAH';
     return [
       '<div class="cart-item">',
       '<img src="' + escapeHtml(image) + '" alt="" onerror="this.src=\'https://placehold.co/800x600/eef0f7/5b4bdb?text=Shop\'">',
       '<div><div class="cart-item-title">' + escapeHtml(product.title) + '</div>',
-      '<div class="muted">' + formatPrice(product.price) + '</div>',
+      '<div class="muted">' + escapeHtml(formatPrice(product.price, currency)) + '</div>',
       '<div class="qty-controls">',
       '<button type="button" data-action="dec" data-id="' + escapeHtml(item.id) + '" aria-label="Зменшити">−</button>',
       '<span>' + item.quantity + '</span>',
       '<button type="button" data-action="inc" data-id="' + escapeHtml(item.id) + '" aria-label="Збільшити">+</button>',
       '</div></div>',
       '<div style="text-align:right;">',
-      '<strong>' + formatPrice(product.price * item.quantity) + '</strong><br>',
+      '<strong>' + escapeHtml(formatPrice(product.price * item.quantity, currency)) + '</strong><br>',
       '<button type="button" class="btn btn-ghost btn-small" data-action="remove" data-id="' + escapeHtml(item.id) + '">Видалити</button>',
       '</div>',
       '</div>',

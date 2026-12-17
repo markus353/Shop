@@ -823,6 +823,16 @@ tbody tr:hover {
   font-size: 1.35rem;
 }
 
+.cart-total-line {
+  display: block;
+  margin-left: auto;
+  text-align: right;
+}
+
+.cart-total-line + .cart-total-line {
+  margin-top: 4px;
+}
+
 /* Footer */
 
 .site-footer {

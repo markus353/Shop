@@ -7,8 +7,6 @@ import {
 const message = $('#message');
 const user = await getSessionUser();
 
-const DEFAULT_RATES = { USD: 41.5, EUR: 45.0 };
-const RATES_KEY = 'shop-fx-rates';
 const STATUS_OPTIONS = [
   { value: 'pending', label: 'Очікує' },
   { value: 'paid', label: 'Оплачено' },
@@ -44,68 +42,7 @@ async function init() {
   $('#orders-body')?.addEventListener('change', handleOrderStatusChange);
   $('#orders-body')?.addEventListener('click', handleOrderAction);
 
-  setupCurrencyControls();
   await Promise.all([loadUsers(), loadCategories(), loadProducts(), loadOrders()]);
-}
-
-function loadRates() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(RATES_KEY) || 'null');
-    if (!raw || typeof raw !== 'object') return { ...DEFAULT_RATES };
-    return {
-      USD: Number(raw.USD) > 0 ? Number(raw.USD) : DEFAULT_RATES.USD,
-      EUR: Number(raw.EUR) > 0 ? Number(raw.EUR) : DEFAULT_RATES.EUR,
-    };
-  } catch {
-    return { ...DEFAULT_RATES };
-  }
-}
-
-function saveRates(rates) {
-  localStorage.setItem(RATES_KEY, JSON.stringify(rates));
-}
-
-function setupCurrencyControls() {
-  const rates = loadRates();
-  $('#rate-usd').value = rates.USD;
-  $('#rate-eur').value = rates.EUR;
-
-  const update = () => {
-    const currentRates = {
-      USD: Number($('#rate-usd').value) || DEFAULT_RATES.USD,
-      EUR: Number($('#rate-eur').value) || DEFAULT_RATES.EUR,
-    };
-    saveRates(currentRates);
-    updatePricePreview();
-  };
-
-  $('#product-price').addEventListener('input', updatePricePreview);
-  $('#product-currency').addEventListener('change', updatePricePreview);
-  $('#rate-usd').addEventListener('input', update);
-  $('#rate-eur').addEventListener('input', update);
-  updatePricePreview();
-}
-
-function getRates() {
-  return {
-    USD: Number($('#rate-usd')?.value) || DEFAULT_RATES.USD,
-    EUR: Number($('#rate-eur')?.value) || DEFAULT_RATES.EUR,
-  };
-}
-
-function toUah(amount, currency) {
-  const value = Number(amount) || 0;
-  if (currency === 'USD') return value * getRates().USD;
-  if (currency === 'EUR') return value * getRates().EUR;
-  return value;
-}
-
-function updatePricePreview() {
-  const amount = Number($('#product-price').value) || 0;
-  const currency = $('#product-currency').value || 'UAH';
-  const uah = toUah(amount, currency);
-  const rounded = Math.round((uah + Number.EPSILON) * 100) / 100;
-  $('#price-preview').textContent = 'Базова ціна для збереження: ' + formatPrice(rounded, 'UAH') + ' (зберігається в UAH).';
 }
 
 async function loadUsers() {
@@ -190,7 +127,7 @@ async function loadProducts() {
 
   const { data, error } = await supabase
     .from('products')
-    .select('id, title, description, price, stock, image_url, category_id, categories(name)')
+    .select('id, title, description, price, currency, stock, image_url, category_id, categories(name)')
     .order('title');
 
   if (error) {
@@ -203,7 +140,7 @@ async function loadProducts() {
     '<tr>',
     '<td><strong>' + escapeHtml(product.title) + '</strong></td>',
     '<td>' + escapeHtml(product.categories?.name || '—') + '</td>',
-    '<td>' + formatPrice(product.price, 'UAH') + '</td>',
+    '<td>' + formatPrice(product.price, product.currency) + '</td>',
     '<td>' + product.stock + '</td>',
     '<td><div class="actions">',
     '<button type="button" class="btn btn-ghost btn-small" data-edit="' + escapeHtml(product.id) + '">Редагувати</button>',
@@ -229,12 +166,11 @@ function handleProductAction(event) {
     $('#product-category').value = product.category_id || '';
     $('#product-image').value = product.image_url || '';
     $('#product-price').value = product.price;
-    $('#product-currency').value = 'UAH';
+    $('#product-currency').value = product.currency || 'UAH';
     $('#product-stock').value = product.stock;
     $('#product-description').value = product.description || '';
     $('#product-form-title').textContent = 'Редагувати товар';
     $('#cancel-product-edit').hidden = false;
-    updatePricePreview();
     clearMessage(message);
     $('#product-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
@@ -268,13 +204,13 @@ async function saveProduct(event) {
   const id = $('#product-id').value;
   const currency = $('#product-currency').value || 'UAH';
   const amount = Number($('#product-price').value);
-  const priceUah = Math.round((toUah(amount, currency) + Number.EPSILON) * 100) / 100;
 
   const payload = {
     title: $('#product-title').value.trim(),
     category_id: $('#product-category').value || null,
     image_url: $('#product-image').value.trim() || null,
-    price: priceUah,
+    price: amount,
+    currency,
     stock: Number($('#product-stock').value),
     description: $('#product-description').value.trim() || null,
   };
@@ -309,12 +245,8 @@ function resetProductForm() {
   $('#product-price').value = '0';
   $('#product-stock').value = '0';
   $('#product-currency').value = 'UAH';
-  const rates = loadRates();
-  $('#rate-usd').value = rates.USD;
-  $('#rate-eur').value = rates.EUR;
   $('#product-form-title').textContent = 'Додати товар';
   $('#cancel-product-edit').hidden = true;
-  updatePricePreview();
 }
 
 async function saveCategory(event) {
@@ -343,7 +275,7 @@ async function loadOrders() {
   // Підтягуємо профілі окремо, щоб не залежати від FK-імені в PostgREST.
   const { data: orders, error } = await supabase
     .from('orders')
-    .select('id, user_id, total_price, status, created_at, order_items(quantity, price, products(title))')
+    .select('id, user_id, total_price, status, created_at, order_items(quantity, price, products(title, currency))')
     .order('created_at', { ascending: false });
 
   if (error) {
@@ -370,9 +302,21 @@ async function loadOrders() {
   tbody.innerHTML = orders.map((order) => {
     const profile = profilesById[order.user_id];
     const customer = profile?.name || (order.user_id ? order.user_id.slice(0, 12) + '…' : '—');
-    const items = (order.order_items || [])
+    const orderItems = order.order_items || [];
+    const items = orderItems
       .map((item) => escapeHtml(item.products?.title || 'Товар') + ' × ' + item.quantity)
       .join(', ');
+
+    const totalsByCurrency = new Map();
+    orderItems.forEach((item) => {
+      const currency = item.currency || item.products?.currency || 'UAH';
+      totalsByCurrency.set(currency, (totalsByCurrency.get(currency) || 0) + Number(item.price) * Number(item.quantity));
+    });
+    const totalLabel = totalsByCurrency.size
+      ? [...totalsByCurrency.entries()]
+        .map(([currency, total]) => escapeHtml(formatPrice(total, currency)))
+        .join('<br>')
+      : formatPrice(order.total_price, 'UAH');
 
     const statusSelect = [
       '<select data-order-status="' + escapeHtml(order.id) + '" data-current-status="' + escapeHtml(order.status) + '">',
@@ -386,7 +330,7 @@ async function loadOrders() {
       '<tr>',
       '<td><strong>#' + escapeHtml(order.id.slice(0, 8)) + '</strong><div class="muted">' + (items || 'Без позицій') + '</div></td>',
       '<td>' + escapeHtml(customer) + '</td>',
-      '<td>' + formatPrice(order.total_price, 'UAH') + '</td>',
+      '<td>' + totalLabel + '</td>',
       '<td>' + statusSelect + '<div style="margin-top:6px;">' + statusBadge(order.status) + '</div></td>',
       '<td class="muted">' + escapeHtml(formatDate(order.created_at)) + '</td>',
       '<td><button type="button" class="btn btn-danger btn-small" data-delete-order="' + escapeHtml(order.id) + '">Видалити</button></td>',

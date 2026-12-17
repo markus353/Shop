@@ -98,7 +98,7 @@ async function loadOrders(userId) {
 
   const { data, error } = await supabase
     .from('orders')
-    .select('id, total_price, status, created_at, order_items(id, quantity, price, product_id, products(title))')
+    .select('id, total_price, status, created_at, order_items(id, quantity, price, product_id, products(title, currency))')
     .eq('user_id', userId)
     .order('created_at', { ascending: false });
 
@@ -116,9 +116,21 @@ async function loadOrders(userId) {
   }
 
   ordersBox.innerHTML = ordersCache.map((order) => {
-    const items = (order.order_items || [])
-      .map((item) => '<li>' + escapeHtml(item.products?.title || 'Товар') + ' × ' + item.quantity + ' — ' + formatPrice(item.price, 'UAH') + '</li>')
+    const orderItems = order.order_items || [];
+    const items = orderItems
+      .map((item) => '<li>' + escapeHtml(item.products?.title || 'Товар') + ' × ' + item.quantity + ' — ' + formatPrice(item.price, item.currency || item.products?.currency || 'UAH') + '</li>')
       .join('');
+
+    const totalsByCurrency = new Map();
+    orderItems.forEach((item) => {
+      const currency = item.currency || item.products?.currency || 'UAH';
+      totalsByCurrency.set(currency, (totalsByCurrency.get(currency) || 0) + Number(item.price) * Number(item.quantity));
+    });
+    const totalLabel = totalsByCurrency.size
+      ? [...totalsByCurrency.entries()]
+        .map(([currency, total]) => escapeHtml(formatPrice(total, currency)))
+        .join('<br>')
+      : formatPrice(order.total_price, 'UAH');
 
     const canEdit = order.status === 'pending';
     const actions = canEdit ? [
@@ -135,7 +147,7 @@ async function loadOrders(userId) {
       '<div><strong>Замовлення #' + escapeHtml(order.id.slice(0, 8)) + '</strong><br>',
       '<span class="muted">' + escapeHtml(formatDate(order.created_at)) + '</span></div>',
       '<div style="text-align:right;">' + statusBadge(order.status) + '<br>',
-      '<strong>' + formatPrice(order.total_price, 'UAH') + '</strong></div>',
+      '<strong>' + totalLabel + '</strong></div>',
       '</div>',
       items ? '<ul class="order-items">' + items + '</ul>' : '<p class="muted">Позицій немає.</p>',
       actions,
